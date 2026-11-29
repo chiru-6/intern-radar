@@ -1,0 +1,29 @@
+name: intern_radar
+version: "0.1.0"
+config-version: 2
+profile: intern_radar
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+vars:
+  raw_dir: "../data/raw"
+  state_dir: "../data/state"
+  run_date: "2026-01-01"   # the CLI always passes the real date
+
+models:
+  intern_radar:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: table
+    marts:
+      +materialized: table
+
+seeds:
+  intern_radar:
+    +quote_columns: false

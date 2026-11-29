@@ -1,0 +1,41 @@
+[
+ {
+  "id": "a1b2",
+  "text": "Data Engineering Intern",
+  "hostedUrl": "https://jobs.lever.co/plaid/a1b2",
+  "createdAt": 1795000000000,
+  "categories": {
+   "commitment": "Intern",
+   "location": "Toronto, ON, Canada",
+   "allLocations": [
+    "Toronto, ON, Canada"
+   ],
+   "team": "Data"
+  },
+  "descriptionPlain": "Join our data team building pipelines with Spark, Airflow and SQL.",
+  "lists": [
+   {
+    "text": "What you'll need",
+    "content": "<li>Python</li><li>Kafka experience</li>"
+   }
+  ],
+  "additionalPlain": "Visa sponsorship is available for this role.",
+  "salaryRange": {
+   "currency": "USD",
+   "interval": "per-year-salary",
+   "min": 104000,
+   "max": 125000
+  }
+ },
+ {
+  "id": "c3d4",
+  "text": "Account Executive",
+  "hostedUrl": "https://jobs.lever.co/plaid/c3d4",
+  "createdAt": 1795000000000,
+  "categories": {
+   "commitment": "Full-time",
+   "location": "New York, NY"
+  },
+  "descriptionPlain": "Sell things."
+ }
+]

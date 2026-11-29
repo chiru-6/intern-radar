@@ -1,0 +1,45 @@
+skill,skill_group,pattern,case_sensitive
+Python,Language,\bpython\b,false
+Java,Language,\bjava\b,false
+C++,Language,c\+\+,false
+C#/.NET,Language,c#|\.net\b,false
+C,Language,"(?:^|[\s(/,])C(?:[\s),/]|$)",true
+Go,Language,"\bgolang\b|\bGo(?:[\s),/]|$)",true
+Rust,Language,\brust\b,false
+JavaScript,Language,\bjavascript\b,false
+TypeScript,Language,\btypescript\b,false
+Kotlin,Language,\bkotlin\b,false
+Swift,Language,\bswift\b,false
+Scala,Language,\bscala\b,false
+R,Language,"(?:^|[\s(/,])R(?:[\s),/]|$)",true
+SQL,Language,\bsql\b|postgres|mysql,false
+MATLAB,Language,\bmatlab\b,false
+Verilog/VHDL,Language,\bverilog\b|\bvhdl\b|systemverilog,false
+React,Framework,\breact\b,false
+Node.js,Framework,\bnode\.?js\b,false
+PyTorch,ML,\bpytorch\b,false
+TensorFlow,ML,\btensorflow\b,false
+Machine learning,ML,machine learning|\bml\b,false
+LLMs,ML,\bllms?\b|large language model|generative ai|\bgenai\b,false
+Computer vision,ML,computer vision,false
+Pandas/NumPy,Data,\bpandas\b|\bnumpy\b,false
+Spark,Data,\bspark\b|pyspark,false
+Kafka,Data,\bkafka\b,false
+Airflow,Data,\bairflow\b,false
+Snowflake,Data,\bsnowflake\b,false
+dbt,Data,\bdbt\b,false
+Tableau/Power BI,Data,\btableau\b|power bi,false
+AWS,Cloud,\baws\b|amazon web services,false
+GCP,Cloud,\bgcp\b|google cloud,false
+Azure,Cloud,\bazure\b,false
+Docker,Cloud,\bdocker\b|\bcontainers?\b,false
+Kubernetes,Cloud,\bkubernetes\b|\bk8s\b,false
+Terraform,Cloud,\bterraform\b,false
+Linux,Systems,\blinux\b|\bunix\b,false
+Distributed systems,Systems,distributed systems?,false
+APIs,Systems,\brest(?:ful)?\b|\bgraphql\b|\bapis?\b,false
+CUDA,Systems,\bcuda\b,false
+Embedded,Systems,\bembedded\b|\bfirmware\b|microcontroller,false
+iOS/Android,Mobile,\bios\b|\bandroid\b,false
+Git,Tools,\bgit\b|\bgithub\b,false
+Excel,Tools,\bexcel\b,false

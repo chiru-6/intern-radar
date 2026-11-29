@@ -1,0 +1,27 @@
+version: 2
+
+sources:
+  - name: raw
+    description: Raw envelopes written by `radar ingest` (one gzipped JSONL file per source).
+    meta:
+      external_location: >-
+        read_json('{{ var("raw_dir") }}/{name}.jsonl.gz', format='newline_delimited',
+          columns=struct_pack(source := 'VARCHAR', company_key := 'VARCHAR', company_name := 'VARCHAR',
+                   fetched_at := 'TIMESTAMP', record := 'JSON'))
+    tables:
+      - name: simplify
+        description: SimplifyJobs community internship listings.
+      - name: greenhouse
+        description: Internship jobs from Greenhouse job boards (with HTML descriptions).
+      - name: lever
+        description: Internship postings from Lever sites (with plain-text descriptions).
+
+  - name: state
+    description: State carried between runs, committed to the repo as parquet.
+    meta:
+      external_location: "read_parquet('{{ var(\"state_dir\") }}/{name}.parquet')"
+    tables:
+      - name: postings_state
+        description: First/last seen and closed dates per posting from the previous run.
+      - name: daily_counts
+        description: One row per past run with open/new/closed counts.

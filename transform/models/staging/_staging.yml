@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: stg_simplify__listings
+    description: Typed SimplifyJobs listings, one row per listing id.
+    columns:
+      - name: posting_id
+        data_tests: [unique, not_null]
+      - name: category
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Software', 'AI/ML/Data', 'Hardware', 'Product', 'Quant', 'Other']
+      - name: posted_at
+        data_tests: [not_null]
+
+  - name: stg_greenhouse__jobs
+    description: Internship jobs from Greenhouse boards.
+    columns:
+      - name: posting_id
+        data_tests: [unique, not_null]
+
+  - name: stg_lever__postings
+    description: Internship postings from Lever sites.
+    columns:
+      - name: posting_id
+        data_tests: [unique, not_null]

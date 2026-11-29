@@ -1,0 +1,100 @@
+version: 2
+
+models:
+  - name: postings_state
+    description: Posting lifecycle carried across runs (persisted to data/state/).
+    columns:
+      - name: posting_key
+        data_tests: [unique, not_null]
+      - name: first_seen_on
+        data_tests: [not_null]
+
+  - name: fct_postings
+    description: One row per unique posting in today's feeds, the table every chart reads from.
+    columns:
+      - name: posting_key
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('postings_state')
+                field: posting_key
+      - name: company_name
+        data_tests: [not_null]
+      - name: days_open
+        data_tests: [not_null]
+      - name: pay_hourly_mid
+        description: Midpoint of the posted pay range, in USD per hour.
+
+  - name: daily_counts
+    description: One row per run date.
+    columns:
+      - name: run_date
+        data_tests: [unique, not_null]
+
+  - name: agg_weekly_new
+    description: New postings per week and category.
+  - name: agg_time_to_close
+    description: Days postings stay open, by category (tracked postings only).
+  - name: agg_companies
+    description: Companies ranked by open postings.
+  - name: agg_states
+    description: Open US postings by state and category.
+  - name: agg_skills
+    description: Skill mention rates in open postings with descriptions.
+  - name: agg_pay
+    description: Hourly pay percentiles by category.
+  - name: agg_sponsorship
+    description: Sponsorship statements in open postings.
+
+unit_tests:
+  - name: state_tracks_open_close_and_reopen
+    description: >
+      A posting that disappears is closed today; one marked inactive is closed;
+      one that comes back is reopened; new postings get first_seen from their posted date.
+    model: postings_state
+    overrides:
+      vars:
+        run_date: "2026-12-10"
+        failed_endpoints: []
+    given:
+      - input: ref('int_postings_deduped')
+        rows:
+          - {posting_key: still_open, endpoint: simplify, is_active: true,  posted_at: "2026-12-01 10:00:00", updated_at: "2026-12-09 10:00:00"}
+          - {posting_key: marked_closed, endpoint: simplify, is_active: false, posted_at: "2026-12-01 10:00:00", updated_at: "2026-12-09 10:00:00"}
+          - {posting_key: reopened, endpoint: simplify, is_active: true, posted_at: "2026-11-20 10:00:00", updated_at: "2026-12-10 08:00:00"}
+          - {posting_key: brand_new, endpoint: simplify, is_active: true, posted_at: "2026-12-09 23:00:00", updated_at: "2026-12-09 23:00:00"}
+      - input: ref('stg_state__postings_state')
+        rows:
+          - {posting_key: still_open,    endpoint: simplify, first_seen_on: "2026-12-01", seen_open_on: "2026-12-01", last_seen_on: "2026-12-09", closed_on: null}
+          - {posting_key: marked_closed, endpoint: simplify, first_seen_on: "2026-12-01", seen_open_on: "2026-12-01", last_seen_on: "2026-12-09", closed_on: null}
+          - {posting_key: reopened,      endpoint: simplify, first_seen_on: "2026-11-20", seen_open_on: "2026-11-20", last_seen_on: "2026-12-01", closed_on: "2026-12-01"}
+          - {posting_key: vanished,      endpoint: simplify, first_seen_on: "2026-11-25", seen_open_on: "2026-11-25", last_seen_on: "2026-12-09", closed_on: null}
+    expect:
+      rows:
+        - {posting_key: still_open,    first_seen_on: "2026-12-01", seen_open_on: "2026-12-01", last_seen_on: "2026-12-10", closed_on: null}
+        - {posting_key: marked_closed, first_seen_on: "2026-12-01", seen_open_on: "2026-12-01", last_seen_on: "2026-12-10", closed_on: "2026-12-10"}
+        - {posting_key: reopened,      first_seen_on: "2026-11-20", seen_open_on: "2026-11-20", last_seen_on: "2026-12-10", closed_on: null}
+        - {posting_key: brand_new,     first_seen_on: "2026-12-09", seen_open_on: "2026-12-10", last_seen_on: "2026-12-10", closed_on: null}
+        - {posting_key: vanished,      first_seen_on: "2026-11-25", seen_open_on: "2026-11-25", last_seen_on: "2026-12-09", closed_on: "2026-12-10"}
+
+  - name: state_keeps_postings_from_failed_endpoints_open
+    description: If a Greenhouse board errors, its missing postings must not be closed.
+    model: postings_state
+    overrides:
+      vars:
+        run_date: "2026-12-10"
+        failed_endpoints: ["greenhouse:stripe"]
+    given:
+      - input: ref('int_postings_deduped')
+        rows:
+          - {posting_key: other, endpoint: "greenhouse:figma", is_active: true, posted_at: "2026-12-01 10:00:00", updated_at: "2026-12-01 10:00:00"}
+      - input: ref('stg_state__postings_state')
+        rows:
+          - {posting_key: stripe_job, endpoint: "greenhouse:stripe", first_seen_on: "2026-12-01", seen_open_on: "2026-12-01", last_seen_on: "2026-12-09", closed_on: null}
+          - {posting_key: other,      endpoint: "greenhouse:figma",  first_seen_on: "2026-12-01", seen_open_on: "2026-12-01", last_seen_on: "2026-12-09", closed_on: null}
+    expect:
+      rows:
+        - {posting_key: stripe_job, closed_on: null, last_seen_on: "2026-12-09"}
+        - {posting_key: other,      closed_on: null, last_seen_on: "2026-12-10"}

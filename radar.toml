@@ -1,0 +1,20 @@
+# Sources the pipeline pulls from on every run.
+#
+# Simplify feeds are community-maintained lists of internship postings
+# (github.com/SimplifyJobs). They are the primary source: if they fail, the run fails.
+#
+# Greenhouse and Lever are public job-board APIs. They add full job descriptions,
+# which is where skills, pay ranges and sponsorship language come from.
+# A company that errors (renamed board, rate limit) is logged and skipped.
+
+[simplify]
+feeds = [
+  "https://raw.githubusercontent.com/SimplifyJobs/Summer2027-Internships/dev/.github/scripts/listings.json",
+]
+
+[greenhouse]
+# board token = display name
+boards = { stripe = "Stripe", databricks = "Databricks", robinhood = "Robinhood", coinbase = "Coinbase", figma = "Figma", discord = "Discord", cloudflare = "Cloudflare", datadog = "Datadog", roblox = "Roblox", pinterest = "Pinterest", lyft = "Lyft", instacart = "Instacart", reddit = "Reddit", dropbox = "Dropbox", asana = "Asana", brex = "Brex", samsara = "Samsara", gitlab = "GitLab", affirm = "Affirm", duolingo = "Duolingo", anthropic = "Anthropic", scaleai = "Scale AI", waymo = "Waymo", rubrik = "Rubrik", verkada = "Verkada", airbnb = "Airbnb", twitch = "Twitch", gusto = "Gusto", squarespace = "Squarespace", janestreet = "Jane Street" }
+
+[lever]
+sites = { plaid = "Plaid", palantir = "Palantir", spotify = "Spotify", zoox = "Zoox", attentive = "Attentive", kraken = "Kraken" }

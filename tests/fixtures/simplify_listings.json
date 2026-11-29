@@ -1,0 +1,149 @@
+[
+ {
+  "source": "Simplify",
+  "category": "Software",
+  "sponsorship": "Other",
+  "is_visible": true,
+  "company_url": "",
+  "degrees": [
+   "Bachelor's",
+   "Master's"
+  ],
+  "terms": [
+   "Summer 2027"
+  ],
+  "id": "s1",
+  "company_name": "Acme Inc.",
+  "title": "Software Engineer Intern",
+  "active": true,
+  "date_posted": 1795000000,
+  "date_updated": 1795000000,
+  "url": "https://acme.example/1",
+  "locations": [
+   "SF",
+   "NYC"
+  ]
+ },
+ {
+  "source": "Simplify",
+  "category": "Software",
+  "sponsorship": "Other",
+  "is_visible": true,
+  "company_url": "",
+  "degrees": [
+   "Bachelor's",
+   "Master's"
+  ],
+  "terms": [
+   "Summer 2027"
+  ],
+  "id": "s2",
+  "company_name": "Acme",
+  "title": "Software Engineer Intern - Summer 2027",
+  "active": false,
+  "date_posted": 1790000000,
+  "date_updated": 1790500000,
+  "url": "https://acme.example/2",
+  "locations": [
+   "New York, NY",
+   "San Francisco, CA"
+  ]
+ },
+ {
+  "source": "Simplify",
+  "category": "Hardware",
+  "sponsorship": "Other",
+  "is_visible": true,
+  "company_url": "",
+  "degrees": [
+   "Bachelor's"
+  ],
+  "terms": [
+   "Summer 2027"
+  ],
+  "id": "s3",
+  "company_name": "Globex",
+  "title": "Hardware Engineering Intern",
+  "active": true,
+  "date_posted": 1795100000,
+  "date_updated": 1795100000,
+  "url": "https://globex.example/3",
+  "locations": [
+   "Texas"
+  ]
+ },
+ {
+  "source": "Simplify",
+  "category": "Quantitative Finance",
+  "sponsorship": "U.S. Citizenship is Required",
+  "is_visible": true,
+  "company_url": "",
+  "degrees": [
+   "Bachelor's",
+   "Master's"
+  ],
+  "terms": [
+   "Summer 2027"
+  ],
+  "id": "s4",
+  "company_name": "Initech",
+  "title": "Quant Research Intern",
+  "active": true,
+  "date_posted": 1795200000,
+  "date_updated": 1795200000,
+  "url": "https://initech.example/4",
+  "locations": [
+   "Remote in USA"
+  ]
+ },
+ {
+  "source": "Simplify",
+  "category": "Software",
+  "sponsorship": "Other",
+  "is_visible": true,
+  "company_url": "",
+  "degrees": [
+   "Bachelor's",
+   "Master's"
+  ],
+  "terms": [
+   "Summer 2027"
+  ],
+  "id": "s5",
+  "company_name": "Stripe",
+  "title": "Software Engineer Intern (Summer 2027)",
+  "active": true,
+  "date_posted": 1795050000,
+  "date_updated": 1795050000,
+  "url": "https://simplify.example/stripe",
+  "locations": [
+   "San Francisco, CA",
+   "New York, NY"
+  ]
+ },
+ {
+  "source": "Simplify",
+  "category": "Product",
+  "sponsorship": "Other",
+  "is_visible": true,
+  "company_url": "",
+  "degrees": [
+   "Bachelor's",
+   "Master's"
+  ],
+  "terms": [
+   "Summer 2027"
+  ],
+  "id": "s6",
+  "company_name": "Umbrella",
+  "title": "Product Manager Intern",
+  "active": true,
+  "date_posted": 1795300000,
+  "date_updated": 1795300000,
+  "url": "https://umbrella.example/6",
+  "locations": [
+   "Toronto, ON, CAN",
+   "London, UK"
+  ]
+ }
+]

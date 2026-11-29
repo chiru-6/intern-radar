@@ -1,0 +1,36 @@
+{
+ "jobs": [
+  {
+   "id": 7001,
+   "title": "Software Engineer Intern (Summer 2027)",
+   "updated_at": "2026-11-20T10:00:00-05:00",
+   "first_published": "2026-11-18T09:00:00-05:00",
+   "location": {
+    "name": "San Francisco, CA; New York, NY"
+   },
+   "absolute_url": "https://stripe.com/jobs/7001",
+   "content": "&lt;p&gt;Build APIs in &lt;strong&gt;Python&lt;/strong&gt; and Go on AWS.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Experience with SQL and React&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;The pay range for this role is $50 - $60 per hour.&lt;/p&gt;&lt;p&gt;We are unable to sponsor visas for this role.&lt;/p&gt;"
+  },
+  {
+   "id": 7002,
+   "title": "Machine Learning Intern - Summer 2027",
+   "updated_at": "2026-11-21T10:00:00-05:00",
+   "first_published": "2026-11-21T09:00:00-05:00",
+   "location": {
+    "name": "Remote - US"
+   },
+   "absolute_url": "https://stripe.com/jobs/7002",
+   "content": "&lt;p&gt;Train models with PyTorch. Machine learning and Python required. Docker a plus.&lt;/p&gt;&lt;p&gt;Compensation: $9,000 - $10,400/month.&lt;/p&gt;"
+  },
+  {
+   "id": 7003,
+   "title": "Staff Software Engineer",
+   "updated_at": "2026-11-21T10:00:00-05:00",
+   "location": {
+    "name": "Seattle, WA"
+   },
+   "absolute_url": "https://stripe.com/jobs/7003",
+   "content": "&lt;p&gt;Senior role&lt;/p&gt;"
+  }
+ ]
+}

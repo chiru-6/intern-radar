@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: int_ats_text
+    description: >
+      Python model. Cleans ATS description HTML and extracts the pay range (normalised
+      to hourly) and sponsorship language using radar/text.py.
+    columns:
+      - name: posting_id
+        data_tests: [unique, not_null]
+      - name: sponsorship_signal
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['citizenship_required', 'no_sponsorship', 'sponsorship_available']
+
+  - name: int_postings_unioned
+    description: All sources in one shape.
+    columns:
+      - name: posting_id
+        data_tests: [unique, not_null]
+      - name: sponsorship
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['citizenship_required', 'no_sponsorship', 'sponsorship_available', 'unknown']
+
+  - name: int_posting_locations
+    description: One row per posting and location, normalised to city / state / country / remote.
+    data_tests:
+      - unique_combination_of_columns:
+          arguments:
+            columns: [posting_id, location_index]
+    columns:
+      - name: location_label
+        data_tests: [not_null]
+      - name: state_code
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('us_states')
+                field: state_code
+
+  - name: int_postings_deduped
+    description: >
+      Reposts and cross-source copies collapsed into one row per posting_key
+      (company + normalised title + normalised location set).
+    columns:
+      - name: posting_key
+        data_tests: [unique, not_null]
+      - name: duplicate_count
+        data_tests: [not_null]
+
+  - name: int_posting_skills
+    description: Skills found in each posting's description (skills seed patterns).

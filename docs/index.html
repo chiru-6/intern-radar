@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Intern Radar · internship hiring trends</title>
+  <meta name="description" content="Daily-updated internship postings: who is hiring, where, for which skills, and how fast roles close.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2214%22 fill=%22none%22 stroke=%22%23257de0%22 stroke-width=%223%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%224%22 fill=%22%23257de0%22/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="viz-root">
+  <header class="top">
+    <div>
+      <h1>Intern Radar</h1>
+      <p class="sub">Internship postings, collected every day, cleaned, deduplicated and tracked from open to closed.
+        <span id="updated" class="muted"></span></p>
+    </div>
+    <a class="gh" href="https://github.com/chiru-6/intern-radar">Source on GitHub</a>
+  </header>
+
+  <section class="kpis" id="kpis" aria-label="Headline numbers"></section>
+
+  <section class="filters" aria-label="Filters">
+    <div class="chips" id="category-chips" role="group" aria-label="Category"></div>
+    <label><input type="checkbox" id="f-us" checked> US only</label>
+    <label><input type="checkbox" id="f-summer"> Summer 2027 only</label>
+    <label><input type="checkbox" id="f-masters"> Accepts Master's</label>
+    <label><input type="checkbox" id="f-sponsor"> Hide "no sponsorship" / citizens only</label>
+    <input type="search" id="f-search" placeholder="Search company or title" aria-label="Search company or title">
+  </section>
+
+  <main class="grid">
+    <article class="card wide">
+      <header><h2>New postings per week</h2><p class="muted">By the week a posting first appeared, last 26 weeks. Includes postings that have since closed.</p></header>
+      <div class="legend" id="weekly-legend"></div>
+      <div class="chart" id="weekly"></div>
+    </article>
+
+    <article class="card">
+      <header><h2>Who's hiring</h2><p class="muted">Open postings matching your filters, top 15 companies.</p></header>
+      <div class="chart" id="companies"></div>
+    </article>
+
+    <article class="card">
+      <header><h2>Where</h2><p class="muted">Open US postings by state. A role listed in 3 states counts in each.</p></header>
+      <div class="chart" id="states"></div>
+    </article>
+
+    <article class="card">
+      <header><h2>Skills employers ask for</h2><p class="muted" id="skills-note">Share of open postings with a full description that mention each skill.</p></header>
+      <div class="chart" id="skills"></div>
+    </article>
+
+    <article class="card">
+      <header><h2>Pay</h2><p class="muted" id="pay-note">Hourly pay from posted ranges (annual and monthly converted at 2,080 hours a year). Bar = middle 50%, tick = median.</p></header>
+      <div class="chart" id="pay"></div>
+    </article>
+
+    <article class="card">
+      <header><h2>Visa sponsorship</h2><p class="muted">What open postings say, for those matching your filters.</p></header>
+      <div class="chart" id="sponsorship"></div>
+    </article>
+
+    <article class="card">
+      <header><h2>How fast roles close</h2><p class="muted">Days from first appearing to closing, for postings the pipeline watched open and then close.</p></header>
+      <div class="chart" id="ttc"></div>
+    </article>
+
+    <article class="card wide">
+      <header class="row">
+        <div><h2>Open postings</h2><p class="muted" id="table-count"></p></div>
+        <div class="pager"><button id="prev" aria-label="Previous page">‹</button><span id="page"></span><button id="next" aria-label="Next page">›</button></div>
+      </header>
+      <div class="table-wrap">
+        <table id="postings">
+          <thead><tr><th>Company</th><th>Role</th><th>Location</th><th>Posted</th><th>Sponsorship</th><th class="num">Pay/hr</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </article>
+
+    <article class="card wide">
+      <header><h2>Pipeline health</h2><p class="muted">Last run, per source. Failed endpoints are skipped without closing their postings.</p></header>
+      <div id="health"></div>
+    </article>
+  </main>
+
+  <footer class="muted">Data: <a href="https://github.com/SimplifyJobs">SimplifyJobs</a> community lists plus public Greenhouse and Lever job boards.
+    Built with Python, DuckDB and dbt; refreshed daily by GitHub Actions.</footer>
+  <div id="tooltip" role="tooltip" hidden></div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

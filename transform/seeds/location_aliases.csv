@@ -1,0 +1,19 @@
+raw_location,city,state_code,country,is_remote
+sf,San Francisco,CA,United States,false
+san francisco bay area,San Francisco,CA,United States,false
+bay area,San Francisco,CA,United States,false
+nyc,New York,NY,United States,false
+new york city,New York,NY,United States,false
+new york,New York,NY,United States,false
+la,Los Angeles,CA,United States,false
+washington dc,Washington,DC,United States,false
+washington d.c.,Washington,DC,United States,false
+united states,,,United States,false
+usa,,,United States,false
+us,,,United States,false
+u.s.,,,United States,false
+multiple locations,,,United States,false
+remote,,,,true
+south sf,South San Francisco,CA,United States,false
+"manhattan, nyc",New York,NY,United States,false
+"brooklyn, nyc",New York,NY,United States,false

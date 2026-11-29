@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "intern-radar"
+version = "0.1.0"
+description = "Daily pipeline that tracks internship postings and publishes hiring trends."
+requires-python = ">=3.11"
+dependencies = [
+    "requests>=2.31",
+    "duckdb>=1.1",
+    "dbt-duckdb>=1.8",
+    "pandas>=2.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+radar = "radar.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["radar*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
