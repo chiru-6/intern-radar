@@ -4,7 +4,7 @@ Java,Language,\bjava\b,false
 C++,Language,c\+\+,false
 C#/.NET,Language,c#|\.net\b,false
 C,Language,"(?:^|[\s(/,])C(?:[\s),/]|$)",true
-Go,Language,"\bgolang\b|\bGo(?:[\s),/]|$)",true
+Go,Language,"\b[Gg]olang\b|[,/(] ?Go\b|\bGo ?[,/)]|\b(?:and|or) Go\b|\bGo (?:and|or)\b",true
 Rust,Language,\brust\b,false
 JavaScript,Language,\bjavascript\b,false
 TypeScript,Language,\btypescript\b,false

@@ -17,4 +17,4 @@ feeds = [
 boards = { stripe = "Stripe", databricks = "Databricks", robinhood = "Robinhood", coinbase = "Coinbase", figma = "Figma", discord = "Discord", cloudflare = "Cloudflare", datadog = "Datadog", roblox = "Roblox", pinterest = "Pinterest", lyft = "Lyft", instacart = "Instacart", reddit = "Reddit", dropbox = "Dropbox", asana = "Asana", brex = "Brex", samsara = "Samsara", gitlab = "GitLab", affirm = "Affirm", duolingo = "Duolingo", anthropic = "Anthropic", scaleai = "Scale AI", waymo = "Waymo", rubrik = "Rubrik", verkada = "Verkada", airbnb = "Airbnb", twitch = "Twitch", gusto = "Gusto", squarespace = "Squarespace", janestreet = "Jane Street" }
 
 [lever]
-sites = { plaid = "Plaid", palantir = "Palantir", spotify = "Spotify", zoox = "Zoox", attentive = "Attentive", kraken = "Kraken" }
+sites = { palantir = "Palantir", spotify = "Spotify", zoox = "Zoox", kraken = "Kraken" }
