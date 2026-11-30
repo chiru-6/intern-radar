@@ -92,4 +92,30 @@ td .dim { color: var(--text-secondary); font-size: 12px; }
 #tooltip b { font-weight: 650; }
 #tooltip .t-row { display: flex; gap: 6px; align-items: center; justify-content: space-between; }
 footer { margin-top: 22px; font-size: 12.5px; }
+
+.link { background: none; border: 0; padding: 0; color: var(--accent); font: inherit; font-size: 13px; cursor: pointer; text-decoration: underline; }
+.table-tools { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.sort { font-size: 13px; color: var(--text-secondary); display: inline-flex; gap: 6px; align-items: center; }
+.sort select { font: inherit; color: var(--text-primary); background: var(--page); border: 1px solid var(--border); border-radius: 6px; padding: 3px 6px; }
+.new { display: inline-block; margin-left: 4px; font-size: 10.5px; font-weight: 650; letter-spacing: .03em; text-transform: uppercase; color: var(--good); border: 1px solid currentColor; border-radius: 4px; padding: 0 4px; vertical-align: 1px; }
+tbody tr:hover td { background: var(--wash); }
+.chart g.clickable { cursor: pointer; }
+.chart g.clickable:focus { outline: none; }
+.chart g.clickable:focus .bar { stroke: var(--text-primary); stroke-width: 1.5; }
+td.co { font-weight: 550; }
+@media (max-width: 720px) {
+  .row { flex-direction: column; align-items: stretch; }
+  .table-tools { justify-content: space-between; }
+  #postings thead { display: none; }
+  #postings, #postings tbody, #postings tr, #postings td { display: block; width: 100%; }
+  #postings tr { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; }
+  #postings tr.none { display: block; border: 0; padding: 0; }
+  #postings td { border: 0; padding: 0; text-align: left; }
+  #postings td.co { grid-column: 1 / -1; font-size: 12.5px; color: var(--text-secondary); }
+  #postings td.role { grid-column: 1 / -1; font-weight: 600; font-size: 14px; }
+  #postings td[data-label="Location"], #postings td[data-label="Sponsorship"] { grid-column: 1 / -1; }
+  #postings td[data-label]:not(.co):not(.role)::before { content: attr(data-label) " "; color: var(--text-secondary); font-size: 11.5px; margin-right: 4px; }
+  #postings td.apply { grid-column: 1 / -1; margin-top: 4px; }
+  #postings td.apply a { display: block; text-align: center; border: 1px solid var(--border); border-radius: 8px; padding: 7px; text-decoration: none; font-weight: 600; }
+}
 @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } .filters { position: static; } .filters input[type=search] { margin-left: 0; width: 100%; } }

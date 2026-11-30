@@ -27,6 +27,8 @@
     <label><input type="checkbox" id="f-summer"> Summer 2027 only</label>
     <label><input type="checkbox" id="f-masters"> Accepts Master's</label>
     <label><input type="checkbox" id="f-sponsor"> Hide "no sponsorship" / citizens only</label>
+    <label><input type="checkbox" id="f-remote"> Remote only</label>
+    <button type="button" id="reset" class="link" hidden>Reset filters</button>
     <input type="search" id="f-search" placeholder="Search company or title" aria-label="Search company or title">
   </section>
 
@@ -38,7 +40,7 @@
     </article>
 
     <article class="card">
-      <header><h2>Who's hiring</h2><p class="muted">Open postings matching your filters, top 15 companies.</p></header>
+      <header><h2>Who's hiring</h2><p class="muted">Open postings matching your filters, top 15 companies. Click a bar to see that company's roles.</p></header>
       <div class="chart" id="companies"></div>
     </article>
 
@@ -70,7 +72,8 @@
     <article class="card wide">
       <header class="row">
         <div><h2>Open postings</h2><p class="muted" id="table-count"></p></div>
-        <div class="pager"><button id="prev" aria-label="Previous page">‹</button><span id="page"></span><button id="next" aria-label="Next page">›</button></div>
+        <div class="table-tools"><label class="sort">Sort <select id="f-sort" aria-label="Sort postings"><option value="newest">Newest</option><option value="pay">Highest pay</option><option value="company">Company A–Z</option></select></label>
+        <div class="pager"><button id="prev" aria-label="Previous page">‹</button><span id="page"></span><button id="next" aria-label="Next page">›</button></div></div>
       </header>
       <div class="table-wrap">
         <table id="postings">

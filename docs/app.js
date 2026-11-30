@@ -12,7 +12,8 @@ const SPONSOR = {
 const PAGE_SIZE = 50;
 const NS = "http://www.w3.org/2000/svg";
 
-const state = { category: "All", us: true, summer: false, masters: false, sponsor: false, q: "", page: 0 };
+const DEFAULTS = { category: "All", us: true, summer: false, masters: false, sponsor: false, remote: false, q: "", sort: "newest" };
+const state = { ...DEFAULTS, page: 0 };
 let DATA = null;
 
 // ------------------------------------------------------------------ helpers
@@ -74,7 +75,7 @@ function niceMax(v) {
 }
 
 // ---------------------------------------------------------- chart: h-bars
-function hbars(container, rows, { valueKey = "value", labelKey = "label", color = "var(--seq)", fmtValue = fmt, tooltip, max } = {}) {
+function hbars(container, rows, { valueKey = "value", labelKey = "label", color = "var(--seq)", fmtValue = fmt, tooltip, max, onClick } = {}) {
   if (!rows.length) return empty(container, "No postings match these filters.");
   const W = Math.max(container.clientWidth, 320), rowH = 24, labelW = Math.min(170, W * 0.38), valueW = 52;
   const H = rows.length * rowH + 4;
@@ -86,7 +87,8 @@ function hbars(container, rows, { valueKey = "value", labelKey = "label", color 
     const g = el("g", { class: "bar-row" }, s);
     const label = el("text", { x: labelW - 8, y: y + rowH / 2 + 4, "text-anchor": "end", class: "label" }, g);
     const name = String(r[labelKey]);
-    label.textContent = name.length > 24 ? name.slice(0, 23) + "…" : name;
+    const maxChars = Math.max(8, Math.floor((labelW - 10) / 6.4));
+    label.textContent = name.length > maxChars ? name.slice(0, maxChars - 1) + "…" : name;
     const w = Math.max(2, (r[valueKey] / top) * plotW);
     el("path", { d: barPath(labelW, y + 5, w, rowH - 10), fill: typeof color === "function" ? color(r) : color, class: "bar" }, g);
     const v = el("text", { x: labelW + w + 6, y: y + rowH / 2 + 4 }, g);
@@ -94,6 +96,14 @@ function hbars(container, rows, { valueKey = "value", labelKey = "label", color 
     const hit = el("rect", { x: 0, y, width: W, height: rowH, class: "hit" }, g);
     g.insertBefore(hit, g.firstChild);
     hover(g, tooltip ? tooltip(r) : `<b>${esc(name)}</b><br>${fmtValue(r[valueKey])}`);
+    if (onClick) {
+      g.classList.add("clickable");
+      g.setAttribute("tabindex", "0");
+      g.setAttribute("role", "button");
+      g.setAttribute("aria-label", `Filter to ${name}`);
+      g.addEventListener("click", () => onClick(r));
+      g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onClick(r); } });
+    }
   });
 }
 
@@ -213,19 +223,22 @@ function renderTable(postings) {
   const pages = Math.max(1, Math.ceil(postings.length / PAGE_SIZE));
   state.page = Math.min(state.page, pages - 1);
   const slice = postings.slice(state.page * PAGE_SIZE, (state.page + 1) * PAGE_SIZE);
-  $("#postings tbody").innerHTML = slice.map((p) => {
+  const newSince = DATA.newSince;
+  $("#postings tbody").innerHTML = slice.length ? slice.map((p) => {
     const sp = SPONSOR[p.sponsorship] || SPONSOR.unknown;
     const terms = (p.terms || []).filter((t) => t !== "N/A").join(", ");
+    const isNew = p.posted && p.posted >= newSince;
     return `<tr>
-      <td>${esc(p.company)}</td>
-      <td>${esc(p.title)}<div class="dim">${esc(p.category)}${terms ? " · " + esc(terms) : ""}</div></td>
-      <td>${esc(p.locations)}</td>
-      <td class="num">${p.posted ? new Date(p.posted + "T00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" }) : "–"}</td>
-      <td><span class="badge"><i class="swatch" style="background:${sp.color}"></i>${sp.icon} ${sp.label}</span></td>
-      <td class="num">${p.pay ? "$" + p.pay.toFixed(0) : "–"}</td>
+      <td data-label="Company" class="co">${esc(p.company)}</td>
+      <td data-label="Role" class="role">${esc(p.title)}${isNew ? ' <span class="new">New</span>' : ""}<div class="dim">${esc(p.category)}${terms ? " · " + esc(terms) : ""}${p.remote ? " · Remote" : ""}</div></td>
+      <td data-label="Location">${esc(p.locations)}</td>
+      <td data-label="Posted" class="num">${p.posted ? new Date(p.posted + "T00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" }) : "–"}</td>
+      <td data-label="Sponsorship"><span class="badge"><i class="swatch" style="background:${sp.color}"></i>${sp.icon} ${sp.label}</span></td>
+      <td data-label="Pay/hr" class="num">${p.pay ? "$" + p.pay.toFixed(0) : "–"}</td>
       <td class="apply"><a href="${esc(p.url)}" target="_blank" rel="noopener">Apply ↗</a></td></tr>`;
-  }).join("");
-  $("#table-count").textContent = `${fmt(postings.length)} postings match, newest first`;
+  }).join("") : `<tr class="none"><td colspan="7"><div class="empty">No postings match these filters. <button type="button" class="link" data-reset>Reset filters</button></div></td></tr>`;
+  const sortLabel = { newest: "newest first", pay: "highest pay first", company: "by company" }[state.sort];
+  $("#table-count").textContent = `${fmt(postings.length)} postings match, ${sortLabel}`;
   $("#page").textContent = `${state.page + 1} / ${pages}`;
   $("#prev").disabled = state.page === 0;
   $("#next").disabled = state.page >= pages - 1;
@@ -234,14 +247,44 @@ function renderTable(postings) {
 // ------------------------------------------------------------------ render
 function filtered() {
   const q = state.q.trim().toLowerCase();
-  return DATA.postings.filter((p) =>
+  const list = DATA.postings.filter((p) =>
     (state.category === "All" || p.category === state.category) &&
     (!state.us || (p.states && p.states.length) || /United States/.test(p.locations)) &&
     (!state.summer || (p.terms || []).includes("Summer 2027")) &&
     (!state.masters || p.masters === true) &&
     (!state.sponsor || !["no_sponsorship", "citizenship_required"].includes(p.sponsorship)) &&
+    (!state.remote || p.remote === true) &&
     (!q || p.company.toLowerCase().includes(q) || p.title.toLowerCase().includes(q)));
+  if (state.sort === "pay") list.sort((a, b) => (b.pay ?? -1) - (a.pay ?? -1));
+  else if (state.sort === "company") list.sort((a, b) => a.company.localeCompare(b.company) || (b.posted || "").localeCompare(a.posted || ""));
+  return list;
 }
+
+// Filters live in the URL hash so a filtered view can be bookmarked or shared.
+function writeHash() {
+  const params = new URLSearchParams();
+  for (const [k, d] of Object.entries(DEFAULTS)) if (state[k] !== d) params.set(k, typeof d === "boolean" ? (state[k] ? "1" : "0") : state[k]);
+  const next = params.toString();
+  history.replaceState(null, "", next ? `#${next}` : location.pathname + location.search);
+  $("#reset").hidden = !next;
+}
+function readHash() {
+  const params = new URLSearchParams(location.hash.slice(1));
+  for (const [k, d] of Object.entries(DEFAULTS)) {
+    if (!params.has(k)) continue;
+    const v = params.get(k);
+    state[k] = typeof d === "boolean" ? v === "1" : v;
+  }
+  if (!["All", ...CATEGORIES].includes(state.category)) state.category = "All";
+  if (!["newest", "pay", "company"].includes(state.sort)) state.sort = "newest";
+}
+function syncControls() {
+  for (const [id, key] of FILTER_BOXES) $(id).checked = state[key];
+  $("#f-search").value = state.q;
+  $("#f-sort").value = state.sort;
+  document.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", c.dataset.cat === state.category));
+}
+const FILTER_BOXES = [["#f-us", "us"], ["#f-summer", "summer"], ["#f-masters", "masters"], ["#f-sponsor", "sponsor"], ["#f-remote", "remote"]];
 
 function countBy(list, keyFn) {
   const m = new Map();
@@ -256,7 +299,8 @@ function render() {
 
   weekly($("#weekly"), charts.weekly, cat);
   hbars($("#companies"), countBy(posts, (p) => p.company).slice(0, 15), {
-    tooltip: (r) => `<b>${esc(r.label)}</b><br>${fmt(r.value)} open postings`,
+    tooltip: (r) => `<b>${esc(r.label)}</b><br>${fmt(r.value)} open postings<br><span class="dim">Click to see their roles</span>`,
+    onClick: (r) => { state.q = r.label; state.page = 0; syncControls(); render(); $("#postings").closest(".card").scrollIntoView({ behavior: "smooth" }); },
   });
   hbars($("#states"), countBy(posts, (p) => p.states || []).slice(0, 15), {
     tooltip: (r) => `<b>${esc(r.label)}</b><br>${fmt(r.value)} open postings`,
@@ -286,6 +330,7 @@ function render() {
     empty($("#ttc"), `Collecting. Each daily run records which postings close; this fills in after the pipeline has watched postings go from open to closed (running since ${DATA.summary.daily[0]?.run_date ?? "today"}).`);
   }
   renderTable(posts);
+  writeHash();
 }
 
 function renderStatic() {
@@ -319,13 +364,18 @@ function bind() {
     document.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", c === b));
     render();
   });
-  for (const [id, key] of [["#f-us", "us"], ["#f-summer", "summer"], ["#f-masters", "masters"], ["#f-sponsor", "sponsor"]]) {
+  $("#f-sort").addEventListener("change", (e) => { state.sort = e.target.value; state.page = 0; render(); });
+  const reset = () => { Object.assign(state, DEFAULTS, { page: 0 }); syncControls(); render(); };
+  $("#reset").addEventListener("click", reset);
+  $("#postings").addEventListener("click", (e) => { if (e.target.closest("[data-reset]")) reset(); });
+  for (const [id, key] of FILTER_BOXES) {
     $(id).addEventListener("change", (e) => { state[key] = e.target.checked; state.page = 0; render(); });
   }
   let t;
   $("#f-search").addEventListener("input", (e) => { clearTimeout(t); t = setTimeout(() => { state.q = e.target.value; state.page = 0; render(); }, 150); });
-  $("#prev").addEventListener("click", () => { state.page--; renderTable(filtered()); });
-  $("#next").addEventListener("click", () => { state.page++; renderTable(filtered()); });
+  const turn = (d) => { state.page += d; renderTable(filtered()); $("#postings").closest(".card").scrollIntoView({ block: "start" }); };
+  $("#prev").addEventListener("click", () => turn(-1));
+  $("#next").addEventListener("click", () => turn(1));
   let rt;
   addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(render, 120); });
 }
@@ -335,12 +385,18 @@ async function main() {
   try {
     const [summary, charts, table] = await Promise.all([get("summary.json"), get("charts.json"), get("postings.json")]);
     const postings = table.rows.map((row) => Object.fromEntries(table.columns.map((c, i) => [c, row[i]])));
-    DATA = { summary, charts, postings };
+    // "New" = posted in the 3 days up to the newest posting date in the data.
+    const latest = postings.reduce((m, p) => (p.posted && p.posted > m ? p.posted : m), "");
+    const d = latest ? new Date(latest + "T00:00Z") : new Date();
+    d.setUTCDate(d.getUTCDate() - 2);
+    DATA = { summary, charts, postings, newSince: d.toISOString().slice(0, 10) };
   } catch (err) {
     document.querySelector("main").innerHTML = `<div class="empty">Couldn't load data (${esc(err.message)}).</div>`;
     return;
   }
   renderStatic();
+  readHash();
+  syncControls();
   bind();
   render();
 }
